@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+
+  --color-ink: #0B0E11;
+  --color-ink-soft: #14181D;
+  --color-volt: #D7FF3F;
+  --color-coral: #FF4D29;
+  --color-paper: #F4F2EA;
+  --color-mute: #8A8F98;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+/* ===== Animated background: equalizer bars ===== */
+.eq-bars {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0;
+  z-index: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.eq-bars span {
+  flex: 1;
+  background: linear-gradient(to top, var(--color-coral), transparent 75%);
+  transform-origin: bottom;
+  animation: eqpulse 2.4s ease-in-out infinite;
+  opacity: 0.35;
+}
+
+@keyframes eqpulse {
+  0%, 100% { transform: scaleY(0.08); }
+  50% { transform: scaleY(1); }
+}
+
+/* ===== Animated background: running track lines ===== */
+.track-lines {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.track-line {
+  position: absolute;
+  height: 2px;
+  width: 220%;
+  left: -60%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-volt) 0px,
+    var(--color-volt) 40px,
+    transparent 40px,
+    transparent 80px
+  );
+  opacity: 0.12;
+  animation: trackmove 14s linear infinite;
+}
+
+@keyframes trackmove {
+  from { transform: translateX(0); }
+  to { transform: translateX(80px); }
+}
+
+/* glow blobs */
+.glow {
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(90px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .eq-bars span, .track-line {
+    animation: none !important;
+  }
+}
